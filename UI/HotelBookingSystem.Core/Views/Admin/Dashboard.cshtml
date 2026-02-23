@@ -1,0 +1,97 @@
+@model IReadOnlyList<HotelBookingSystem.Core.Models.BookingDto>
+@{
+    ViewData["Title"] = "Dashboard";
+    var totalRooms = ViewBag.TotalRooms as int? ?? 0;
+    var occupancyPercent = ViewBag.OccupancyPercent as int? ?? 0;
+    var roomsOccupiedToday = ViewBag.RoomsOccupiedToday as int? ?? 0;
+    var todayCheckIns = ViewBag.TodayCheckIns as int? ?? 0;
+    var todayCheckOuts = ViewBag.TodayCheckOuts as int? ?? 0;
+    var totalBookings = ViewBag.TotalBookings as int? ?? 0;
+    var upcomingBookings = ViewBag.UpcomingBookings as int? ?? 0;
+}
+
+<div class="admin-section">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Operational overview for @DateTime.Today.ToString("dddd, MMMM d, yyyy")</p>
+</div>
+
+<div class="admin-kpi-grid">
+    <div class="admin-kpi-card">
+        <div class="admin-kpi-value">@occupancyPercent%</div>
+        <div class="admin-kpi-label">Occupancy today</div>
+    </div>
+    <div class="admin-kpi-card">
+        <div class="admin-kpi-value">@roomsOccupiedToday / @totalRooms</div>
+        <div class="admin-kpi-label">Rooms occupied</div>
+    </div>
+    <div class="admin-kpi-card highlight">
+        <div class="admin-kpi-value">@todayCheckIns</div>
+        <div class="admin-kpi-label">Check-ins today</div>
+    </div>
+    <div class="admin-kpi-card">
+        <div class="admin-kpi-value">@todayCheckOuts</div>
+        <div class="admin-kpi-label">Check-outs today</div>
+    </div>
+    <div class="admin-kpi-card">
+        <div class="admin-kpi-value">@upcomingBookings</div>
+        <div class="admin-kpi-label">Upcoming stays</div>
+    </div>
+    <div class="admin-kpi-card">
+        <div class="admin-kpi-value">@totalBookings</div>
+        <div class="admin-kpi-label">Total bookings</div>
+    </div>
+</div>
+
+<div class="admin-section">
+    <h2 class="admin-section-title">Recent bookings</h2>
+    <p class="admin-section-subtitle">Latest reservations. <a asp-action="Bookings">View all bookings</a></p>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <p>No bookings yet.</p>
+            <a asp-controller="Rooms" asp-action="Index" class="btn btn-hotel-outline btn-sm mt-2">View rooms</a>
+        </div>
+    }
+    else
+    {
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Guest</th>
+                        <th>Hotel / Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@b.GuestName</strong><br />
+                                <span class="muted">@b.GuestEmail</span>
+                            </td>
+                            <td>@(b.HotelName ?? "—"), @(b.RoomNumber ?? $"#{b.RoomId}")@(string.IsNullOrEmpty(b.City) ? "" : " · " + b.City)</td>
+                            <td>@b.CheckInDate.ToString("ddd, MMM d, yyyy")</td>
+                            <td>@b.CheckOutDate.ToString("ddd, MMM d, yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-3">
+            <a asp-action="Bookings" class="btn btn-hotel-outline btn-sm">View all bookings</a>
+        </p>
+    }
+</div>
+
+<div class="admin-section">
+    <h2 class="admin-section-title">Quick links</h2>
+    <p class="admin-section-subtitle">Manage reservations and room inventory.</p>
+    <div class="d-flex gap-3 flex-wrap">
+        <a asp-action="Bookings" class="btn btn-hotel">All bookings</a>
+        <a asp-action="Rooms" class="btn btn-hotel-outline">Rooms &amp; rates</a>
+        <a asp-controller="Home" asp-action="Index" target="_blank" class="btn btn-hotel-outline">View site</a>
+    </div>
+</div>

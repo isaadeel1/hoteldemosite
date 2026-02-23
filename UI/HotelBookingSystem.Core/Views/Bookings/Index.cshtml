@@ -1,0 +1,50 @@
+@model IReadOnlyList<HotelBookingSystem.Core.Models.BookingDto>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="page-header">
+    <h1 class="page-title">Your bookings</h1>
+    <p class="page-subtitle">View and manage your reservations.</p>
+</div>
+
+<div class="bookings-toolbar">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-hotel">Search hotels to book</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <p>You don’t have any bookings yet.</p>
+        <a asp-action="Create" class="btn btn-hotel-outline">Create your first booking</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hotel">
+            <thead>
+                <tr>
+                    <th>Guest</th>
+                    <th>Hotel / Room</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@b.GuestName</strong><br />
+                            <small class="text-muted">@b.GuestEmail</small>
+                        </td>
+                        <td>@(b.HotelName ?? "—"), @(b.RoomNumber ?? $"Room #{b.RoomId}")@(string.IsNullOrEmpty(b.City) ? "" : " · " + b.City)</td>
+                        <td>@b.CheckInDate.ToString("ddd, MMM d, yyyy")</td>
+                        <td>@b.CheckOutDate.ToString("ddd, MMM d, yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Home";
+    var message = TempData["Message"] as string;
+}
+
+<section class="hero hero-home">
+    <div class="hero-content">
+        <h1 class="hero-title">StayUK</h1>
+        <p class="hero-text">Search hotels across the UK. Compare prices and book direct.</p>
+        <div class="search-box">
+            <form asp-controller="Hotels" asp-action="Search" method="get" class="hotel-search-form">
+                <div class="search-form-row">
+                    <label for="city" class="visually-hidden">Destination or city</label>
+                    <input type="text" id="city" name="city" class="form-control search-input" placeholder="e.g. London, Manchester, Edinburgh" value="" />
+                    <label for="checkIn" class="visually-hidden">Check-in</label>
+                    <input type="date" id="checkIn" name="checkIn" class="form-control search-date" />
+                    <label for="checkOut" class="visually-hidden">Check-out</label>
+                    <input type="date" id="checkOut" name="checkOut" class="form-control search-date" />
+                    <button type="submit" class="btn btn-hero-search">
+                        <span class="search-icon">&#128269;</span> Search hotels
+                    </button>
+                </div>
+            </form>
+        </div>
+        @if (!string.IsNullOrEmpty(message))
+        {
+            <p class="text-info mt-2">@message</p>
+        }
+    </div>
+</section>
+
+<section class="trust-line">
+    <div class="trust-line-inner">
+        <span>Free cancellation</span>
+        <span>Best price guarantee</span>
+        <span>Book direct – no fees</span>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Where to stay</h2>
+    <p class="section-subtitle">Enter a city and your dates above to see available hotels and rooms across England, Scotland, and Wales.</p>
+</section>
+
+<section class="section-cta">
+    <div class="cta-content">
+        <h2 class="cta-title">Ready to book?</h2>
+        <p class="cta-text">Sign in to view your bookings. Use the search above to find a hotel.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Bookings" asp-action="Index" class="btn btn-hotel btn-lg">My bookings</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-hotel btn-lg">Sign in</a>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            var today = new Date();
+            var tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('checkIn').value = today.toISOString().slice(0, 10);
+            document.getElementById('checkOut').value = tomorrow.toISOString().slice(0, 10);
+        })();
+    </script>
+}

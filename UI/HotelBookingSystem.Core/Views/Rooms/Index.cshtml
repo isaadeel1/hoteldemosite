@@ -1,0 +1,43 @@
+@model IReadOnlyList<HotelBookingSystem.Core.Models.RoomDto>
+@{
+    ViewData["Title"] = "Rooms";
+}
+
+<div class="page-header">
+    <h1 class="page-title">Rooms &amp; rates</h1>
+    <p class="page-subtitle">Choose your room. Sign in to complete your reservation.</p>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <p>No rooms available at the moment.</p>
+    </div>
+}
+else
+{
+    <div class="rooms-list">
+        @foreach (var room in Model)
+        {
+            <div class="card card-room-listing">
+                <div class="card-room-listing-image">
+                    <span class="room-image-placeholder">Room @room.Number</span>
+                </div>
+                <div class="card-room-listing-body">
+                    <div class="room-listing-header">
+                        <span class="badge-room-type">@room.RoomType</span>
+                        <h2 class="room-listing-title">Room @room.Number</h2>
+                    </div>
+                    <p class="room-listing-desc">Spacious room with modern amenities. Ideal for business or leisure.</p>
+                    <div class="room-listing-footer">
+                        <div class="room-listing-price">
+                            <span class="price-amount">@room.PricePerNight.ToString("C")</span>
+                            <span class="price-period">per night</span>
+                        </div>
+                        <a asp-controller="Bookings" asp-action="Create" asp-route-roomId="@room.Id" class="btn btn-hotel">Reserve</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

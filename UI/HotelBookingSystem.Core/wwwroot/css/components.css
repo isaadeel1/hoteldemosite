@@ -1,0 +1,166 @@
+/**
+ * Reusable UI components – buttons, cards, forms, badges.
+ * Uses variables.css for tokens.
+ */
+
+/* Buttons */
+.btn-hotel {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-hotel:hover {
+  background-color: var(--color-primary-hover);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-hotel-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-hotel-outline:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #fff;
+  border: none;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+  color: #fff;
+}
+
+/* Cards */
+.card-hotel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card-hotel:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-hotel .card-body {
+  padding: var(--space-6);
+}
+
+.card-hotel .card-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.card-hotel .card-meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.badge-room-type {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* Forms */
+.form-hotel .form-label {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.form-hotel .form-control,
+.form-hotel .form-select {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+}
+
+.form-hotel .form-control:focus,
+.form-hotel .form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus);
+  outline: none;
+}
+
+.form-hotel .form-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Table */
+.table-hotel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-hotel thead {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.table-hotel thead th {
+  padding: var(--space-4) var(--space-5);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: none;
+}
+
+.table-hotel tbody tr {
+  transition: background-color 0.15s;
+}
+
+.table-hotel tbody tr:hover {
+  background-color: var(--color-primary-light);
+}
+
+.table-hotel tbody td {
+  padding: var(--space-4) var(--space-5);
+  vertical-align: middle;
+}
+
+/* Alerts / validation */
+.validation-summary-errors,
+.field-validation-error {
+  color: var(--color-error);
+  font-size: var(--text-sm);
+}
+
+.input-validation-error {
+  border-color: var(--color-error) !important;
+}

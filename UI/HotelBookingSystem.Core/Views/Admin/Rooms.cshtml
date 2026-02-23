@@ -1,0 +1,50 @@
+@model IReadOnlyList<HotelBookingSystem.Core.Models.RoomDto>
+@{
+    ViewData["Title"] = "Rooms";
+    var occupiedIds = ViewBag.OccupiedRoomIds as HashSet<int> ?? new HashSet<int>();
+}
+
+<div class="admin-section">
+    <h1 class="page-title">Rooms</h1>
+    <p class="page-subtitle">Room inventory and today’s occupancy status.</p>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <p>No rooms configured.</p>
+    </div>
+}
+else
+{
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Hotel</th>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Rate (per night)</th>
+                    <th>Status today</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var room in Model)
+                {
+                    var occupied = occupiedIds.Contains(room.Id);
+                    <tr>
+                        <td>@(room.HotelName ?? "—")</td>
+                        <td><strong>@room.Number</strong></td>
+                        <td>@room.RoomType</td>
+                        <td>@room.PricePerNight.ToString("C")</td>
+                        <td>
+                            <span class="room-status-badge @(occupied ? "room-status-occupied" : "room-status-available")">
+                                @(occupied ? "Occupied" : "Available")
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

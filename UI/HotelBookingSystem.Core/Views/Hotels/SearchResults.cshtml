@@ -1,0 +1,52 @@
+@model IReadOnlyList<HotelBookingSystem.Core.Models.HotelSearchResultDto>
+@{
+    ViewData["Title"] = "Search results";
+    var city = ViewBag.City as string;
+    var checkIn = ViewBag.CheckIn as DateTime?;
+    var checkOut = ViewBag.CheckOut as DateTime?;
+}
+
+<div class="page-header">
+    <h1 class="page-title">Hotels @(string.IsNullOrWhiteSpace(city) ? "in the UK" : "in " + city)</h1>
+    <p class="page-subtitle">
+        @if (checkIn.HasValue && checkOut.HasValue)
+        { <text>@checkIn.Value.ToString("MMM d") – @checkOut.Value.ToString("MMM d, yyyy")</text> }
+        else
+        { <text>Select dates on the home page to see availability.</text> }
+    </p>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <p>No hotels found. Try a different city or dates.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-hotel-outline">New search</a>
+    </div>
+}
+else
+{
+    <div class="hotels-list">
+        @foreach (var h in Model)
+        {
+            <div class="card card-hotel-listing">
+                <div class="card-hotel-listing-body">
+                    <h2 class="hotel-listing-title">@h.Name</h2>
+                    <p class="hotel-listing-location">@h.City, @h.Region</p>
+                    <div class="hotel-listing-meta">
+                        <span class="price-amount">From @h.FromPricePerNight.ToString("C")</span>
+                        <span class="price-period">per night</span>
+                        <span class="room-count">@h.AvailableRoomCount room(s) available</span>
+                    </div>
+                    @{
+                        var detailUrl = Url.Action("Detail", "Hotels", new { id = h.Id, checkIn = checkIn?.ToString("yyyy-MM-dd"), checkOut = checkOut?.ToString("yyyy-MM-dd") });
+                    }
+                    <a href="@detailUrl" class="btn btn-hotel">See rooms &amp; rates</a>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<div class="mt-4">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-hotel-outline">Change search</a>
+</div>

@@ -1,0 +1,48 @@
+@model HotelBookingSystem.Core.Controllers.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in - StayUK</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/variables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, var(--color-primary) 0%, #0a4549 100%);">
+        <div class="card card-hotel shadow-lg" style="width: 100%; max-width: 400px;">
+            <div class="card-body p-5">
+                <h1 class="card-title mb-4 text-center">StayUK</h1>
+                <p class="text-muted text-center mb-4">Sign in to view your bookings or use admin access</p>
+
+                <form asp-action="Login" method="post">
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" type="email" class="form-control form-hotel" placeholder="you@example.com" autofocus />
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control form-hotel" placeholder="Password" />
+                    </div>
+                    <button type="submit" class="btn btn-hotel w-100">Sign in</button>
+                </form>
+
+                <p class="mt-4 mb-0 text-center text-muted small">
+                    Demo: admin@hotel.local / Admin123!
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

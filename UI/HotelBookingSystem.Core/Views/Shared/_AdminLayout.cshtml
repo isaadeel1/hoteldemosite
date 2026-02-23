@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/variables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <div class="admin-header-inner">
+            <a asp-controller="Admin" asp-action="Dashboard" class="admin-brand">Sunset Hotel – Admin</a>
+            <nav class="admin-nav">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Bookings" ? "active" : "")" asp-controller="Admin" asp-action="Bookings">Bookings</a>
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Rooms" ? "active" : "")" asp-controller="Admin" asp-action="Rooms">Rooms</a>
+                <a class="admin-nav-link" asp-controller="Home" asp-action="Index" target="_blank">View hotel site</a>
+                <span class="admin-user">@User.Identity?.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="admin-nav-link admin-logout-btn">Logout</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

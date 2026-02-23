@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "Hotel";
+    var hotel = ViewBag.Hotel as HotelBookingSystem.Core.Models.HotelDto;
+    var rooms = ViewBag.Rooms as IReadOnlyList<HotelBookingSystem.Core.Models.RoomDto> ?? new List<HotelBookingSystem.Core.Models.RoomDto>();
+    var checkIn = ViewBag.CheckIn as DateTime? ?? DateTime.Today;
+    var checkOut = ViewBag.CheckOut as DateTime? ?? DateTime.Today.AddDays(1);
+}
+
+<div class="page-header">
+    <h1 class="page-title">@hotel.Name</h1>
+    <p class="page-subtitle">@hotel.City, @hotel.Region @(string.IsNullOrEmpty(hotel.Postcode) ? "" : " · " + hotel.Postcode)</p>
+    @if (!string.IsNullOrEmpty(hotel.Address))
+    {
+        <p class="text-muted small">@hotel.Address</p>
+    }
+    <p class="mb-0"><strong>Dates:</strong> @checkIn.ToString("MMM d") – @checkOut.ToString("MMM d, yyyy")</p>
+</div>
+
+@if (rooms.Count == 0)
+{
+    <div class="empty-state">
+        <p>No rooms available for these dates. Try different dates.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-hotel-outline">New search</a>
+    </div>
+}
+else
+{
+    <div class="rooms-list">
+        @foreach (var room in rooms)
+        {
+            <div class="card card-room-listing">
+                <div class="card-room-listing-image">
+                    <span class="room-image-placeholder">Room @room.Number</span>
+                </div>
+                <div class="card-room-listing-body">
+                    <div class="room-listing-header">
+                        <span class="badge-room-type">@room.RoomType</span>
+                        <h2 class="room-listing-title">Room @room.Number</h2>
+                    </div>
+                    <p class="room-listing-desc">Spacious room with modern amenities.</p>
+                    <div class="room-listing-footer">
+                        <div class="room-listing-price">
+                            <span class="price-amount">@room.PricePerNight.ToString("C")</span>
+                            <span class="price-period">per night</span>
+                        </div>
+                        <a asp-controller="Bookings" asp-action="Create"
+                           asp-route-roomId="@room.Id"
+                           asp-route-checkIn="@checkIn.ToString("yyyy-MM-dd")"
+                           asp-route-checkOut="@checkOut.ToString("yyyy-MM-dd")"
+                           class="btn btn-hotel">Reserve</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<div class="mt-4">
+    <a href="javascript:history.back()" class="btn btn-hotel-outline">Back to results</a>
+</div>

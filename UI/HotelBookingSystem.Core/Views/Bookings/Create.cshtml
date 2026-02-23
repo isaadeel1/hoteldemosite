@@ -1,0 +1,59 @@
+@model HotelBookingSystem.Core.Controllers.CreateBookingViewModel
+@{
+    ViewData["Title"] = "New booking";
+    var room = ViewBag.Room as HotelBookingSystem.Core.Models.RoomDto;
+}
+@if (room is null)
+{
+    <p class="text-danger">Room not found.</p>
+}
+else
+{
+<div class="page-header">
+    <h1 class="page-title">New booking</h1>
+    <p class="page-subtitle">@room.HotelName – Room @room.Number (@room.RoomType). Enter your details.</p>
+</div>
+
+<div class="booking-form-card">
+    <form asp-action="Create" method="post" class="form-hotel">
+        <input type="hidden" asp-for="RoomId" />
+        <div asp-validation-summary="All" class="validation-summary-errors text-danger mb-4"></div>
+
+        <div class="mb-4">
+            <label asp-for="GuestName" class="form-label">Guest name</label>
+            <input asp-for="GuestName" class="form-control" placeholder="Full name" />
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="GuestEmail" class="form-label">Email</label>
+            <input asp-for="GuestEmail" type="email" class="form-control" placeholder="you@example.com" />
+        </div>
+
+        <div class="mb-4">
+            <p class="form-label">Room</p>
+            <p class="text-muted">Room @room.Number – @room.RoomType · @room.PricePerNight.ToString("C")/night</p>
+        </div>
+
+        <div class="form-row mb-4">
+            <div>
+                <label asp-for="CheckInDate" class="form-label">Check-in</label>
+                <input asp-for="CheckInDate" type="date" class="form-control" id="CheckInDate" />
+            </div>
+            <div>
+                <label asp-for="CheckOutDate" class="form-label">Check-out</label>
+                <input asp-for="CheckOutDate" type="date" class="form-control" id="CheckOutDate" />
+            </div>
+        </div>
+
+        <div class="booking-form-actions">
+            <button type="submit" class="btn btn-hotel">Create booking</button>
+            <a asp-action="Index" class="btn btn-hotel-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking-form.js" asp-append-version="true"></script>
+}
